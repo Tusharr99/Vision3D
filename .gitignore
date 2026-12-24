@@ -1,0 +1,43 @@
+# Python caches and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Local datasets and downloaded archives
+data/
+
+# Downloaded model weights
+weights/
+*.pt
+*.pth
+*.onnx
+
+# Large generated outputs (kept locally; reproduce via scripts/)
+outputs/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+# Generated point-cloud files
+*.ply

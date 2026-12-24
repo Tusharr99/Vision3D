@@ -1,0 +1,81 @@
+# Vision3D configuration — Phase 4 (TUM RGB-D fr1/desk Benchmark & Performance Evaluation)
+
+dataset:
+  name: rgbd_dataset_freiburg1_desk
+  dataset_dir: data/tum/rgbd_dataset_freiburg1_desk
+  depth_scale: 5000.0            # TUM RGB-D uint16 depth units per meter
+  depth_trunc: 3.5               # meters (indoor desk sweep)
+  max_rgbd_time_diff_s: 0.02     # 20 ms max RGB-to-depth timestamp offset
+  max_gt_time_diff_s: 0.02       # 20 ms max RGB-to-groundtruth timestamp offset
+
+camera:
+  # Official TUM freiburg1 calibration (640x480)
+  width: 640
+  height: 480
+  fx: 517.306408
+  fy: 516.469215
+  cx: 318.643040
+  cy: 255.313989
+
+depth_preprocessing:
+  min_depth: 0.2
+  max_depth: 3.5
+  inpaint_missing: true
+  max_hole_area_px: 150
+  inpaint_radius: 3.0
+  median_ksize: 5
+  median_min_valid_neighbors: 0.5
+  bilateral_d: 5
+  bilateral_sigma_color: 0.05
+  bilateral_sigma_space: 5.0
+
+icp:
+  method: point_to_plane
+  init_mode: prev_motion         # do NOT use ground truth to initialize ICP!
+  voxel_size: 0.025
+  normal_radius: 0.075
+  normal_max_nn: 30
+  max_correspondence_distance: 0.06
+  max_iteration: 50
+  relative_fitness: 1.0e-6
+  relative_rmse: 1.0e-6
+  coarse_to_fine: true
+  coarse_voxel_size: 0.06
+  coarse_correspondence_distance: 0.15
+  coarse_max_iteration: 40
+  min_fitness: 0.50
+  max_rmse: 0.04
+  merge_voxel_size: 0.015
+  save_frame_clouds: false       # keeps disk & I/O lean for 150-573 frame runs
+  keep_full_clouds_in_memory: false
+
+trajectory_eval:
+  rpe_deltas: [1, 10]            # consecutive frame & 10-frame (~0.33 s) relative pose deltas
+
+detector:
+  model_name: weights/yolo11n.pt
+  device: auto
+  half: true                     # FP16 on CUDA; disabled automatically on CPU
+  allow_cpu_fallback: true
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  imgsz: 640
+  classes: null
+  warmup_runs: 2
+
+localization:
+  inner_crop_ratio: 0.5
+  use_iqr_filter: true
+  iqr_factor: 1.5
+  min_valid_pixels: 25
+  min_valid_depth_ratio: 0.15
+  min_depth: 0.2
+  max_depth: 3.5
+  allow_full_box_fallback: true
+
+benchmark:
+  num_detection_frames: 20       # evenly spaced frames across reconstructed range
+  max_plot_points: 35000
+
+output:
+  dir: outputs/phase4

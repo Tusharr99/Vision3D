@@ -1,0 +1,55 @@
+# Vision3D configuration — Phase 2 (Multi-Frame ICP Reconstruction)
+
+dataset:
+  name: redwood_sample
+  dataset_dir: null           # null -> cached Open3D SampleRedwoodRGBDImages
+  intrinsics_path: null       # null -> camera_primesense.json from dataset
+  odometry_path: null         # null -> odometry.log if present in dataset dir
+  trajectory_path: null       # null -> trajectory.log if present in dataset dir
+  depth_scale: 1000.0
+  depth_trunc: 3.0
+
+camera:
+  width: 640
+  height: 480
+  fx: 525.0
+  fy: 525.0
+  cx: 319.5
+  cy: 239.5
+
+depth_preprocessing:
+  min_depth: 0.1
+  max_depth: 3.0
+  inpaint_missing: true
+  max_hole_area_px: 150
+  inpaint_radius: 3.0
+  median_ksize: 5
+  median_min_valid_neighbors: 0.5
+  bilateral_d: 5
+  bilateral_sigma_color: 0.05
+  bilateral_sigma_space: 5.0
+
+icp:
+  method: point_to_plane            # point_to_plane | point_to_point
+  init_mode: odometry               # odometry | identity | prev_motion
+  voxel_size: 0.02                  # fine registration voxel size (meters)
+  normal_radius: 0.06               # hybrid normal search radius (meters)
+  normal_max_nn: 30
+  max_correspondence_distance: 0.05 # fine ICP max correspondence distance (meters)
+  max_iteration: 50
+  relative_fitness: 1.0e-6
+  relative_rmse: 1.0e-6
+  coarse_to_fine: true
+  coarse_voxel_size: 0.05           # coarse stage voxel size (meters)
+  coarse_correspondence_distance: 0.12
+  coarse_max_iteration: 40
+  min_fitness: 0.50                 # reject alignments below this overlap fraction
+  max_rmse: 0.04                    # reject alignments above this RMSE (meters)
+  merge_voxel_size: 0.01            # final merged scene downsampling (meters; 0 disables)
+  save_frame_clouds: true
+  keep_full_clouds_in_memory: false # keeps RAM usage low on 16 GB laptops
+
+output:
+  dir: outputs/phase2
+  save_interactive_html: true
+  max_plot_points: 35000

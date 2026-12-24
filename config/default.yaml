@@ -1,0 +1,36 @@
+# Vision3D configuration — Phase 0 (IO / Baseline) & Phase 1 (Depth Preprocessing)
+
+dataset:
+  name: redwood_sample
+  # When null, resolves from the local Open3D cache or downloads SampleRedwoodRGBDImages
+  dataset_dir: null
+  intrinsics_path: null
+  depth_scale: 1000.0   # raw uint16 depth units per meter (mm -> m)
+  depth_trunc: 3.0      # maximum valid depth in meters
+
+camera:
+  # Fallback PrimeSenseDefault intrinsics if no JSON file is supplied
+  width: 640
+  height: 480
+  fx: 525.0
+  fy: 525.0
+  cx: 319.5
+  cy: 239.5
+
+depth_preprocessing:
+  min_depth: 0.1                # meters; closer non-zero values are treated as invalid
+  max_depth: 3.0                # meters; farther values are treated as invalid
+  inpaint_missing: true         # fill small interior invalid holes only
+  max_hole_area_px: 150         # connected invalid regions larger than this remain invalid (0.0)
+  inpaint_radius: 3.0           # Telea inpainting neighborhood radius (pixels)
+  median_ksize: 5               # odd >= 3 to suppress isolated depth spikes; 0 disables
+  median_min_valid_neighbors: 0.5  # minimum valid fraction in ksize window to apply median
+  bilateral_d: 5                # pixel neighborhood diameter; 0 disables
+  bilateral_sigma_color: 0.05   # depth-range sigma in meters (edge preservation)
+  bilateral_sigma_space: 5.0    # spatial sigma in pixels
+
+output:
+  dir: outputs/phase1
+  save_preprocessed_ply: true
+  save_comparison_plots: true
+  save_json_report: true

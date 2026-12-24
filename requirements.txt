@@ -1,0 +1,10 @@
+# Vision3D core dependencies (Phase 0 & Phase 1)
+# Verified on Windows 11, Python 3.12.10.
+# Keep NumPy < 2.0.0 for Open3D compatibility.
+open3d==0.20.0
+numpy==1.26.4
+opencv-python==4.11.0.86
+pillow==13.0.0
+matplotlib==3.11.2
+plotly==7.3.0
+PyYAML==6.0.5

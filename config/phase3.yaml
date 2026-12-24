@@ -1,0 +1,52 @@
+# Vision3D configuration — Phase 3 (YOLO11n Object Detection & 3D Localization)
+
+dataset:
+  name: redwood_sample
+  dataset_dir: null           # null -> cached Open3D SampleRedwoodRGBDImages
+  intrinsics_path: null       # null -> camera_primesense.json from dataset
+  depth_scale: 1000.0
+  depth_trunc: 3.0
+
+phase2_inputs:
+  registration_metrics_json: outputs/phase2/registration_metrics.json
+  merged_scene_ply: outputs/phase2/merged_aligned_scene.ply
+
+depth_preprocessing:
+  min_depth: 0.1
+  max_depth: 3.0
+  inpaint_missing: true
+  max_hole_area_px: 150
+  inpaint_radius: 3.0
+  median_ksize: 5
+  median_min_valid_neighbors: 0.5
+  bilateral_d: 5
+  bilateral_sigma_color: 0.05
+  bilateral_sigma_space: 5.0
+
+detector:
+  model_name: weights/yolo11n.pt   # downloaded once by Ultralytics if absent
+  device: auto                     # auto | cuda:0 | cpu
+  half: true                       # FP16 inference on CUDA (ignored on CPU)
+  allow_cpu_fallback: true         # fall back to CPU on CUDA error/OOM
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  imgsz: 640
+  classes: null                    # null -> all 80 COCO classes; or list of class IDs
+  warmup_runs: 2
+
+localization:
+  inner_crop_ratio: 0.5            # central ROI fraction to reduce background bleed
+  use_iqr_filter: true             # reject depth outliers outside [Q1 - k*IQR, Q3 + k*IQR]
+  iqr_factor: 1.5
+  min_valid_pixels: 25
+  min_valid_depth_ratio: 0.15
+  min_depth: 0.1
+  max_depth: 3.0
+  allow_full_box_fallback: true    # retry full bbox only when inner crop is too sparse
+
+output:
+  dir: outputs/phase3
+  save_annotated_images: true
+  save_3d_plot: true
+  save_interactive_html: true
+  max_plot_points: 30000
