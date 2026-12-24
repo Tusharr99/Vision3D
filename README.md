@@ -135,6 +135,3 @@ Vision3D/
 - Evaluate on additional annotated RGB-D datasets (such as SUN RGB-D or ScanNet).
 - Optimize inference and 3D rendering for real-time interactive workflows.
 
-## Author
-
-[Tusharr99](https://github.com/Tusharr99/Vision3D)
