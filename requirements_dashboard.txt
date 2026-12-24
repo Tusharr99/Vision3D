@@ -1,0 +1,10 @@
+# Optional Vision3D interactive dashboard dependencies
+# Install safely WITHOUT modifying existing core/ML packages:
+#   .\venv\Scripts\python.exe -m pip install -r requirements_dashboard.txt -c requirements_phase2_backup.txt
+#
+# Verified dry-run resolution with Python 3.12.10, numpy==1.26.4, open3d==0.20.0,
+# opencv-python==4.11.0.86, torch==2.14.1+cu126, plotly==7.3.0:
+#   streamlit==1.69.0 pulls pandas==3.0.6, pyarrow==26.0.1, altair==6.4.0,
+#   protobuf==7.37.1, pydeck==0.9.4, python-multipart==0.0.37, starlette==1.11.2,
+#   uvicorn==0.58.0, watchdog==7.1.1, websockets==17.4.
+streamlit==1.69.0

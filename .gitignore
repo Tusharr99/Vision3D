@@ -39,5 +39,6 @@ desktop.ini
 # Logs and temporary files
 *.log
 *.tmp
+
 # Generated point-cloud files
 *.ply
